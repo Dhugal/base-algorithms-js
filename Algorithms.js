@@ -104,15 +104,18 @@ console.log(resultList);
 const selectionSort = (list) => {
 
     for(var i = 0; i < list.length; i++) {
-        var currentMinIndex = 0;
+        // Find the smallest value in the unsorted part of the list (from i onwards).
+        var currentMinIndex = i;
         for(var x = currentMinIndex + 1; x < list.length; x++){
             if(list[x] < list[currentMinIndex]) {
                 currentMinIndex = x;
             }
         }
+        // Swap it into position i.
         if(currentMinIndex != i) {
-            var oldMinValue = list[i];
-            list[currentMinIndex] = oldMinValue;
+            var oldValue = list[i];
+            list[i] = list[currentMinIndex];
+            list[currentMinIndex] = oldValue;
         }
     }
 
